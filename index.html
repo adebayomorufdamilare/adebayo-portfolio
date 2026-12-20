@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adebayo Moruf Damilare, AI video director</title>
+<meta name="claude:search" content="A personal portfolio for an AI video director, showing twenty short vertical films and ads with hover previews and a full-screen player. Big condensed poster-style headings on white, a featured short film, a five-day process and contact details. Also a showreel, video portfolio or director website.">
+<meta name="description" content="Short vertical films and product ads made with AI, written, directed and edited by Adebayo Moruf Damilare in Lagos.">
+<meta name="theme-color" content="#0c0d10">
+<meta property="og:title" content="Adebayo Moruf Damilare, AI video director">
+<meta property="og:description" content="Short vertical films and product ads made with AI. Twenty films, from client launches to a three-minute short.">
+<meta property="og:image" content="assets/films/the-handoff-poster.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/symbol.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Big Shoulders Display: tall, condensed capitals that read like film-poster credits, so big titles feel cinematic without decoration.
+     Albert Sans: a calm, open sans for body text that stays readable at 16 to 19px and doesn't compete with the display face. -->
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
+<style>
+  /* Quality line: it should feel like the opening credits of a good film, and get a brand manager to press play within five seconds. */
+  :root{
+    --bg:#ffffff; --surface:#eef1f4; --text:#0c0d10; --text-muted:#555b66;
+    --ink:#0c0d10; --on-ink:#ffffff; --on-ink-muted:#a9b0bc; --line:#d5dae1;
+    --accent:#2a3bd1; --on-accent:#ffffff; --control:#7d8592;
+    --display:"Big Shoulders Display", "Arial Narrow", sans-serif;
+    --body:"Albert Sans", system-ui, sans-serif;
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px; --s11:160px;
+    --r-sm:8px; --r-md:12px; --r-lg:20px;
+    --fast:180ms; --slow:320ms; --ease:cubic-bezier(.2,.7,.2,1);
+    --max:1440px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);font-size:1.0625rem;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  a{color:inherit;text-decoration:none}
+  img,video{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .dark :focus-visible,.lb :focus-visible{outline-color:#ffffff}
+  h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;text-wrap:balance}
+  p{text-wrap:pretty}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--s7)}
+
+  /* the one highlight idea: a burned-in subtitle box, the same caption style the films use */
+  .cap{display:inline-block;background:var(--ink);color:var(--on-ink);padding:.04em .1em 0;line-height:.86}
+  .dark .cap{background:var(--on-ink);color:var(--ink)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:var(--bg);box-shadow:0 1px 0 transparent;transition:box-shadow var(--fast)}
+  nav.scrolled{box-shadow:0 1px 0 var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);height:72px}
+  .mark{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:800;font-size:1.5rem;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+  .links{display:flex;gap:var(--s6);font-weight:600;font-size:1rem}
+  .links a{color:var(--text-muted);padding:var(--s3) 0;transition:color var(--fast)}
+  .links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);border-radius:999px;font-weight:600;font-size:1rem;white-space:nowrap;background:var(--ink);color:var(--on-ink);transition:background var(--fast),transform var(--fast)}
+  .btn:hover{background:#2a2d33}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);color:var(--on-accent)}
+  .btn.primary:hover{background:#2231b5}
+  .btn.line{background:transparent;color:var(--on-ink);box-shadow:inset 0 0 0 2px var(--on-ink)}
+  .btn.line:hover{background:rgba(255,255,255,.1)}
+
+  /* hero */
+  .hero{padding:var(--s9) 0 var(--s8)}
+  .hero .wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--s8);align-items:end}
+  h1{font-size:clamp(4rem,11vw,11rem);line-height:.88;letter-spacing:-.01em}
+  .hero p{font-size:1.25rem;line-height:1.45;max-width:30ch;margin-bottom:var(--s5)}
+  .reel{display:flex;gap:var(--s4);align-items:flex-end;margin-top:var(--s8);padding:0 var(--s7);overflow-x:auto;scrollbar-width:none;max-width:var(--max);margin-left:auto;margin-right:auto}
+  .reel::-webkit-scrollbar{display:none}
+  .phone{flex:1 1 0;min-width:150px;aspect-ratio:9/16;border-radius:var(--r-lg);overflow:hidden;background:var(--ink);position:relative;cursor:pointer;transition:transform var(--slow) var(--ease)}
+  .phone:nth-child(odd){flex-grow:.82}
+  .phone video{width:100%;height:100%;object-fit:cover}
+  .phone:hover{transform:translateY(-8px)}
+  .phone span{position:absolute;left:var(--s3);bottom:var(--s3);font-size:.875rem;font-weight:600;color:#fff;background:rgba(12,13,16,.72);padding:2px 8px;border-radius:4px}
+
+  /* sections */
+  section{padding:var(--s10) 0}
+  .surface{background:var(--surface)}
+  h2{font-size:clamp(3rem,6.5vw,6.5rem);line-height:.92;letter-spacing:-.005em}
+  .head{display:grid;grid-template-columns:1fr minmax(0,26rem);gap:var(--s7);align-items:end;margin-bottom:var(--s7)}
+  .head p{font-size:1.125rem;color:var(--text-muted)}
+
+  /* filters */
+  .filters{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s6)}
+  .filter{min-height:44px;padding:0 var(--s4);border-radius:999px;font-weight:600;font-size:1rem;box-shadow:inset 0 0 0 1.5px var(--control);transition:box-shadow var(--fast),background var(--fast)}
+  .filter:hover{box-shadow:inset 0 0 0 1.5px var(--text)}
+  .filter[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);box-shadow:none}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s6) var(--s5);grid-auto-flow:dense}
+  .card{cursor:pointer;text-align:left;display:block;width:100%}
+  .card.big{grid-column:span 2;grid-row:span 2}
+  .frame{aspect-ratio:9/16;border-radius:var(--r-md);overflow:hidden;background:var(--ink);position:relative}
+  .card.big .frame{border-radius:var(--r-lg)}
+  .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity var(--slow),transform var(--slow) var(--ease)}
+  .frame video{opacity:0}
+  .card:hover .frame video,.card:focus-visible .frame video{opacity:1}
+  .card:hover .frame img,.card:hover .frame video{transform:scale(1.02)}
+  .card h3{font-size:1.75rem;line-height:1;margin-top:var(--s4)}
+  .card.big h3{font-size:2.75rem}
+  .card .meta{font-size:.9375rem;color:var(--text-muted);margin-top:var(--s1)}
+  .card[hidden]{display:none}
+
+  /* featured */
+  .split{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:var(--s9);align-items:center}
+  .split .big{aspect-ratio:9/16;border-radius:var(--r-lg);overflow:hidden;background:var(--ink)}
+  .split .big video{width:100%;height:100%;object-fit:cover}
+  .split h2{margin-bottom:var(--s5)}
+  .split p{font-size:1.1875rem;max-width:56ch;margin-bottom:var(--s4)}
+  .facts{display:flex;gap:var(--s8);margin:var(--s6) 0 var(--s7)}
+  .facts b{display:block;font-family:var(--display);font-weight:800;font-size:3.25rem;line-height:1;font-variant-numeric:tabular-nums}
+  .facts span{font-size:.9375rem;color:var(--text-muted)}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s7)}
+  .steps h3{font-size:2.25rem;line-height:1;margin-bottom:var(--s3)}
+  .steps p{color:var(--text-muted)}
+  .tools{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s7);margin-top:var(--s10);padding:var(--s7);background:var(--surface);border-radius:var(--r-lg)}
+  .tools h3{font-size:1.75rem;line-height:1;margin-bottom:var(--s3)}
+  .tools p{color:var(--text-muted)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:360px 1fr;gap:var(--s9);align-items:center}
+  .about img{border-radius:var(--r-lg);aspect-ratio:4/5;width:100%;object-fit:cover;object-position:50% 25%;background:#dfe3e8}
+  .about h2{margin-bottom:var(--s5)}
+  .about p{font-size:1.25rem;line-height:1.5;max-width:58ch;margin-bottom:var(--s4)}
+  .about p.small{font-size:1.0625rem;color:var(--text-muted)}
+
+  /* contact */
+  .dark{background:var(--ink);color:var(--on-ink)}
+  .cta{padding:var(--s11) 0}
+  .cta h2{font-size:clamp(3.5rem,9vw,9rem);max-width:12ch;margin-bottom:var(--s6)}
+  .cta p{color:var(--on-ink-muted);font-size:1.25rem;max-width:44ch;margin-bottom:var(--s7)}
+  .cta .row{display:flex;gap:var(--s3);flex-wrap:wrap}
+
+  footer .wrap{display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap;padding-top:var(--s6);padding-bottom:var(--s6);color:var(--on-ink-muted);font-size:.9375rem}
+  footer .soc{display:flex;gap:var(--s5)}
+  footer a{padding:var(--s3) 0;transition:color var(--fast)}
+  footer a:hover{color:var(--on-ink)}
+
+  /* player */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(8,9,11,.95);display:none;align-items:center;justify-content:center;padding:var(--s6);color:var(--on-ink)}
+  .lb.open{display:flex}
+  .lb .inner{display:flex;gap:var(--s7);align-items:center;max-width:1000px;width:100%}
+  .lb video{height:min(86vh,820px);aspect-ratio:9/16;border-radius:var(--r-lg);background:#000;flex:0 0 auto}
+  .lb h3{font-size:3rem;line-height:.95;margin-bottom:var(--s3)}
+  .lb .who{color:var(--on-ink-muted);margin-bottom:var(--s4)}
+  .lb .sum{font-size:1.125rem;max-width:36ch}
+  .lb .x{position:absolute;top:var(--s5);right:var(--s5);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);font-size:1.5rem;line-height:1}
+
+  @media (max-width:1100px){
+    .wrap,.reel{padding:0 var(--s5)}
+    .hero .wrap,.head,.split,.about{grid-template-columns:1fr;gap:var(--s6)}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr 1fr}
+    .tools{grid-template-columns:1fr;padding:var(--s6)}
+    .split .big{max-width:380px}
+    .about img{max-width:320px}
+    .links{display:none}
+    .lb .inner{flex-direction:column;gap:var(--s4)}
+    .lb video{height:64vh}
+    .lb h3{font-size:2rem}
+  }
+  @media (max-width:560px){
+    .wrap,.reel{padding:0 var(--s4)}
+    section{padding:var(--s9) 0}
+    .hero{padding-top:var(--s7)}
+    .grid{gap:var(--s5) var(--s3)}
+    .card h3{font-size:1.375rem}
+    .card.big h3{font-size:2rem}
+    .steps{grid-template-columns:1fr;gap:var(--s6)}
+    .facts{gap:var(--s6)}
+    .mark{font-size:1.25rem}
+    nav .btn{min-height:44px;padding:0 var(--s4)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="#top" class="mark">Adebayo Moruf</a>
+    <div class="links">
+      <a href="#work">Films</a>
+      <a href="#featured">The Handoff</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+    </div>
+    <a href="#contact" class="btn primary">Contact me</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Films that <span class="cap">sell</span>, made with AI</h1>
+    <div>
+      <p>I’m an AI video producer in Lagos. I write, direct and edit short vertical films: product launches, store visits, little comedies and one three-minute short. Every frame is generated, and every cut is mine.</p>
+      <a href="#work" class="btn">See all 20 films</a>
+    </div>
+  </div>
+  <div class="reel" id="reel" aria-label="Five films playing"></div>
+</header>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="work-h">Twenty films</h2>
+      <p>All shot for phones in 9:16. Hover to preview, then click for the full film with sound.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter films"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="featured" class="surface" aria-labelledby="feat-h">
+  <div class="wrap split">
+    <div class="big"><video id="featVid" src="assets/films/the-handoff-preview.mp4" poster="assets/films/the-handoff-poster.jpg" muted loop playsinline aria-label="Preview of The Handoff"></video></div>
+    <div>
+      <h2 id="feat-h">The Handoff</h2>
+      <p>My own short, with no client and no product. A father teaches his son to knot a tie in a small wooden house. Years later the son is the one kneeling, fixing a school tie on his own boy.</p>
+      <p>Three generations, and the same faces holding up from the first shot to the last. That’s the hardest thing to get right in AI film, and the reason I made it.</p>
+      <div class="facts">
+        <div><b>3:13</b><span>runtime</span></div>
+        <div><b>9:16</b><span>vertical</span></div>
+        <div><b>3</b><span>generations</span></div>
+      </div>
+      <button class="btn primary" data-open="the-handoff">Watch The Handoff</button>
+    </div>
+  </div>
+</section>
+
+<section id="process" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="proc-h">How I make a film</h2>
+      <p>A typical 30-second ad takes me five working days from brief to finished file. This is how I run it.</p>
+    </div>
+    <div class="steps">
+      <div><h3>Day 1: script</h3><p>I pin down the one thing a viewer should remember, then write the shots, the lines and the timing to fit 15 to 45 seconds.</p></div>
+      <div><h3>Day 2: faces and places</h3><p>I build the cast, outfits and sets as stills first, so the look is signed off before any motion is made.</p></div>
+      <div><h3>Days 3 and 4: shots</h3><p>Each still becomes a moving shot. I run several takes and keep only the ones where hands, food and faces look right.</p></div>
+      <div><h3>Day 5: edit and sound</h3><p>Cut, voice, music and captions. Each film leaves as a 4K master with vertical versions for each platform.</p></div>
+    </div>
+
+    <div class="tools">
+      <div><h3>Story and image</h3><p>Scripts and prompts drafted with ChatGPT and Claude. Nano Banana for characters, wardrobe and sets, with one face locked across every shot.</p></div>
+      <div><h3>Motion</h3><p>Kling, Seedance, Veo, Happy Horse and Omni Flash. Each is better at something, so I choose per shot.</p></div>
+      <div><h3>Finish</h3><p>Edited by hand in CapCut, with captions and end cards set to each brand.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="surface" aria-labelledby="about-h">
+  <div class="wrap about">
+    <img src="assets/img/adebayo-moruf-damilare.png" width="898" height="1200" alt="Adebayo Moruf Damilare, arms crossed, in a black gilet">
+    <div>
+      <h2 id="about-h">Adebayo Moruf Damilare</h2>
+      <p>I’m co-founder and creative director at MeritSpan, where I lead every AI video we make. I’ve been making films this way for over two years, and I treat each one like a real shoot: a script, a cast, a shot list and a hard edit.</p>
+      <p>Before that I spent nearly four years selling face to face at Sharaf DG in Dubai. That’s where I learned which details make someone buy, and it’s still how I judge a cut.</p>
+      <p class="small">I’ve also written two non-fiction books, and I run studio operations at MeritSpan: briefs, timelines and delivery.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta dark" id="contact" aria-labelledby="cta-h">
+  <div class="wrap">
+    <h2 id="cta-h">Hiring for AI <span class="cap">video</span>?</h2>
+    <p>I’m looking for full-time or contract roles in AI video production and creative production. Email me and I’ll send my CV within a day. My address is adebayomorufdamilare@gmail.com, or message me on WhatsApp.</p>
+    <div class="row">
+      <a class="btn primary" href="mailto:adebayomorufdamilare@gmail.com">Email me</a>
+      <a class="btn line" href="https://wa.me/2348167159853" target="_blank" rel="noopener">WhatsApp Nigeria: +234 816 715 9853</a>
+      <a class="btn line" href="https://wa.me/971544042692" target="_blank" rel="noopener">WhatsApp UAE: +971 54 404 2692</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <div>© 2026 Adebayo Moruf Damilare</div>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/adebayo-moruf-damilare" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/meritspan" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@meritspan" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://x.com/meritspanltd" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt">
+  <button class="x" id="lbx" aria-label="Close the film">×</button>
+  <div class="inner">
+    <video id="lbv" controls playsinline></video>
+    <div>
+      <h3 id="lbt"></h3>
+      <p class="who" id="lbw"></p>
+      <p class="sum" id="lbs"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const films = [
+  {id:"the-handoff", title:"The Handoff", brand:"Original short", kind:"short", cat:"story", s:193, summary:"A father teaches his son to knot a tie in a wooden house. Years later the son kneels to do the same for his own boy.", tags:["Short film","Drama"]},
+  {id:"say-yes", title:"Say Yes", brand:"MeritSpan", kind:"own", cat:"campaign", s:33, summary:"A client on an old green phone keeps asking what the studio can do. Social ads, French, by Friday. Every answer is yes.", tags:["Studio ad","Dialogue"]},
+  {id:"pf-changs", title:"Restaurant film", brand:"P.F. Chang’s", kind:"spec", cat:"campaign", s:35, summary:"Wok fire, hand-folded dumplings and a candlelit dining room, cut to a book-a-table finish.", tags:["Food","Spec ad"]},
+  {id:"jewelry", title:"Boutique jewellery film", brand:"Noya Fine Jewelry", kind:"client", cat:"product", s:21, summary:"A walk through a jewellery boutique that ends on a single statement necklace.", tags:["Luxury retail","Storytelling"]},
+  {id:"the-message", title:"The Message", brand:"MeritSpan", kind:"own", cat:"story", s:45, summary:"A bakery misses one late-night message worth $2,569, and a shop in London answers it instead.", tags:["Studio ad","Storytelling"]},
+  {id:"nexroute-still-hot", title:"Still hot", brand:"NexRoute Express", kind:"sister", cat:"story", s:30, summary:"“If this food comes cold, I’m not paying.” The rider is at his gate minutes later and the jollof is still steaming.", tags:["Delivery","Comedy"]},
+  {id:"pick-up", title:"Pick up", brand:"MeritSpan", kind:"own", cat:"campaign", s:25, summary:"A ringing phone, a mannequin and a glowing bottle in a pale green 3D set. Your next customer is calling.", tags:["Studio ad","3D look"]},
+  {id:"the-crown-promo", title:"Laundry and cleaning promo", brand:"The Crown", kind:"client", cat:"story", s:41, summary:"A Limbe laundry’s own team on camera, showing how clothes are collected, washed, pressed and returned.", tags:["Local service","Promo"]},
+  {id:"foundation", title:"Foundation launch film", brand:"Noya", kind:"client", cat:"product", s:18, summary:"A liquid-gold splash and falling petals built around one product reveal.", tags:["Beauty","Launch"]},
+  {id:"powerbank", title:"In-store product demo", brand:"Smartix", kind:"client", cat:"product", s:18, summary:"A power bank shown in a realistic sales conversation, so viewers see it in use.", tags:["Tech accessories","Demo"]},
+  {id:"serum", title:"Skincare ritual", brand:"Noya", kind:"client", cat:"product", s:23, summary:"A warm, natural-light routine built around one serum: texture, touch and a slow close.", tags:["Skincare","Lifestyle"]},
+  {id:"ultraguard", title:"Phone case detail film", brand:"Smartix UltraGuard", kind:"client", cat:"product", s:14, summary:"Macro shots and call-outs that explain the carbon-fibre finish and the raised camera bezel.", tags:["Tech accessories","Feature call-outs"]},
+  {id:"perfume", title:"Eau de parfum film", brand:"Happiness", kind:"concept", cat:"product", s:15, summary:"Dark, golden light, drifting smoke and ingredient cues around one bottle.", tags:["Fragrance","Product hero"]},
+  {id:"happiness-nude", title:"Lipstick shade film", brand:"Happiness", kind:"concept", cat:"product", s:30, summary:"One nude lipstick shade, warm boutique light and a slow close-up finish.", tags:["Beauty","Product hero"]},
+  {id:"happiness-beauty", title:"Beauty store visit", brand:"Happiness Beauty", kind:"concept", cat:"story", s:30, summary:"A customer walks through the store to the lipstick wall, with on-screen lines written for social.", tags:["Retail","Social"]},
+  {id:"car", title:"Luxury car night film", brand:"Happiness", kind:"concept", cat:"campaign", s:21, summary:"A supercar on rain-soaked city streets at night, cut like a car launch spot.", tags:["Automotive","Cinematic"]},
+  {id:"aftb", title:"Book launch ad", brand:"African Traveler’s Blueprint", kind:"book", cat:"campaign", s:66, summary:"An ad for my guide to moving abroad: the author on camera, kinetic captions and the launch price on the end card.", tags:["Book launch","Talking head"]},
+  {id:"arsenal", title:"Free kick", brand:"Fan film", kind:"fan", cat:"story", s:25, summary:"A fan finishes her drink in the stands, walks onto the pitch and takes the free kick herself.", tags:["Sport","Comedy"]},
+  {id:"gdk-kebab", title:"Kebab shop ad", brand:"German Doner Kebab", kind:"spec", cat:"campaign", s:32, summary:"Steam, carving and close-up texture that ends on a store-finder button.", tags:["Food","Spec ad"]},
+  {id:"meritspan-launch", title:"Website launch film", brand:"MeritSpan", kind:"own", cat:"campaign", s:24, summary:"A short tour of the new MeritSpan site, cut for social.", tags:["Studio","Launch"]},
+];
+const who = f => ({
+  client:`Client work for ${f.brand}`, sister:`${f.brand}, MeritSpan’s sister company`, concept:`${f.brand}, a concept brand`,
+  spec:`Spec ad for ${f.brand}`, own:`Studio ad for ${f.brand}`, short:`Original short`, book:`For my book, ${f.brand}`, fan:`Fan film`
+})[f.kind];
+const dur = s => s>=60 ? `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}` : `${s}s`;
+const cats = [["all","All films"],["product","Product films"],["story","Stories and comedy"],["campaign","Campaigns"]];
+const src = (id,v) => `assets/films/${id}${v}`;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// hero reel
+document.getElementById("reel").innerHTML = ["perfume","say-yes","jewelry","pf-changs","foundation"].map(id=>{
+  const f = films.find(x=>x.id===id);
+  return `<button class="phone" data-open="${id}" aria-label="Play ${f.title}"><video src="${src(id,'-preview.mp4')}" poster="${src(id,'-poster.jpg')}" ${calm?'':'autoplay'} muted loop playsinline></video><span>${f.brand}</span></button>`;
+}).join("");
+
+// filters and grid
+const filters = document.getElementById("filters"), grid = document.getElementById("grid");
+filters.innerHTML = cats.map(([k,l],i)=>`<button class="filter" data-cat="${k}" aria-pressed="${i===0}">${l}</button>`).join("");
+grid.innerHTML = films.map((f,i)=>`
+  <button class="card${i===0?' big':''}" data-cat="${f.cat}" data-open="${f.id}">
+    <div class="frame">
+      <img src="${src(f.id,'-poster.jpg')}" width="720" height="1280" alt="" loading="${i<6?'eager':'lazy'}">
+      <video data-src="${src(f.id,'-preview.mp4')}" muted loop playsinline preload="none"></video>
+    </div>
+    <h3>${f.title}</h3>
+    <div class="meta">${who(f)}, ${dur(f.s)}</div>
+  </button>`).join("");
+
+filters.addEventListener("click", e=>{
+  const b = e.target.closest(".filter"); if(!b) return;
+  filters.querySelectorAll(".filter").forEach(t=>t.setAttribute("aria-pressed", t===b));
+  grid.querySelectorAll(".card").forEach(c=>{
+    c.hidden = b.dataset.cat!=="all" && c.dataset.cat!==b.dataset.cat;
+    c.classList.toggle("big", b.dataset.cat==="all" && c===grid.firstElementChild);
+  });
+});
+
+if(!calm) grid.querySelectorAll(".card").forEach(c=>{
+  const v = c.querySelector("video");
+  const play = ()=>{ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); };
+  c.addEventListener("mouseenter",play); c.addEventListener("focus",play);
+  c.addEventListener("mouseleave",()=>v.pause()); c.addEventListener("blur",()=>v.pause());
+});
+
+// featured preview plays only while on screen
+const fv = document.getElementById("featVid");
+if(!calm) new IntersectionObserver(([e])=> e.isIntersecting ? fv.play().catch(()=>{}) : fv.pause(), {threshold:.4}).observe(fv);
+
+// player
+const lb=document.getElementById("lb"), lbv=document.getElementById("lbv"), lbx=document.getElementById("lbx");
+let opener=null;
+function openFilm(id, from){
+  const f = films.find(x=>x.id===id); if(!f) return;
+  opener = from;
+  lbv.src = src(id,'.mp4'); lbv.poster = src(id,'-poster.jpg');
+  lbv.setAttribute("aria-label", f.title);
+  document.getElementById("lbt").textContent = f.title;
+  document.getElementById("lbw").textContent = `${who(f)}, ${dur(f.s)}`;
+  document.getElementById("lbs").textContent = f.summary;
+  lb.classList.add("open"); document.body.style.overflow="hidden";
+  lbx.focus(); lbv.play().catch(()=>{});
+}
+function closeFilm(){
+  if(!lb.classList.contains("open")) return;
+  lb.classList.remove("open"); lbv.pause(); lbv.removeAttribute("src"); lbv.load(); document.body.style.overflow="";
+  if(opener) opener.focus();
+}
+document.addEventListener("click", e=>{ const t = e.target.closest("[data-open]"); if(t){ e.preventDefault(); openFilm(t.dataset.open, t); } });
+lbx.onclick = closeFilm;
+lb.addEventListener("click", e=>{ if(e.target===lb) closeFilm(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeFilm(); });
+
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled", scrollY>10),{passive:true});
+</script>
+</body>
+</html>
